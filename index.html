@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b17">
+  <title>The Long Grind — Project Zomboid Skill Guide</title>
+  <meta name="description" content="A clear, level-by-level guide to all 35 skills in Project Zomboid Build 42.20 Stable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="The Long Grind home">
+      <span class="brand-mark" aria-hidden="true">ZG</span>
+      <span>
+        <strong>The Long Grind</strong>
+        <small>Knox County field manual</small>
+      </span>
+    </a>
+    <div class="header-status">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Build 42.20</span>
+      <span class="status-divider">/</span>
+      <span>Stable</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="page-title">
+      <div class="eyebrow"><span>35 skills</span><span>350 level targets</span><span>one clean route</span></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">SURVIVOR'S TRAINING LEDGER · 42.20</p>
+          <h1 id="page-title">Level smarter.<br><em>Die later.</em></h1>
+          <p class="hero-intro">The fastest practical loop for every trainable skill, broken down level by level. Read the right book, gather the kit, then make every action count.</p>
+        </div>
+        <div class="hero-stamp" aria-label="Build 42.20 stable guide">
+          <span>VERIFIED FOR</span>
+          <strong>42.20</strong>
+          <small>STABLE BRANCH</small>
+        </div>
+      </div>
+
+      <div class="progress-panel">
+        <div class="progress-copy">
+          <span class="label">Your mastery</span>
+          <strong><span id="completed-count">0</span> / 350 levels</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Overall skill progress" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0">
+          <span id="progress-fill"></span>
+        </div>
+        <button class="text-button" id="reset-progress" type="button">Reset ledger</button>
+      </div>
+    </section>
+
+    <section class="rules shell" aria-labelledby="rules-title">
+      <div class="section-heading">
+        <p class="kicker">BEFORE YOU GRIND</p>
+        <h2 id="rules-title">Three rules that save weeks</h2>
+      </div>
+      <div class="rules-grid">
+        <article class="rule-card rule-featured">
+          <span class="rule-number">01</span>
+          <div>
+            <h3>Read the matching volume first</h3>
+            <p>Books cover two target levels at a time. Finish the volume before you spend rare materials or start a long workshop session.</p>
+          </div>
+        </article>
+        <article class="rule-card">
+          <span class="rule-number">02</span>
+          <div>
+            <h3>Use broadcasts early</h3>
+            <p>TV and VHS are an early boost, not a maxing route. Watch with the book active and use them before the default level-three media cutoff.</p>
+          </div>
+        </article>
+        <article class="rule-card">
+          <span class="rule-number">03</span>
+          <div>
+            <h3>Start with one point</h3>
+            <p>If a skill defines your run, buy a starting rank. The permanent creation bonus matters far more than trying to brute-force it from zero.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="book-bands shell" aria-labelledby="books-title">
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="kicker">THE BOOK LADDER</p>
+          <h2 id="books-title">Never train naked</h2>
+        </div>
+        <p>Full-rate books cover most crafting, farming, survival, and Maintenance skills. Aiming, Reloading, and Long Blade use the reduced track.</p>
+      </div>
+      <div class="band-grid" id="book-band-grid"></div>
+    </section>
+
+    <section class="guide shell" aria-labelledby="guide-title">
+      <div class="guide-heading">
+        <div class="section-heading">
+          <p class="kicker">THE COMPLETE LEDGER</p>
+          <h2 id="guide-title">Find your next level</h2>
+        </div>
+        <p class="guide-count" id="guide-count">Showing all 35 skills</p>
+      </div>
+
+      <div class="toolbox" aria-label="Guide controls">
+        <label class="search-box" for="skill-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="skill-search" type="search" autocomplete="off" placeholder="Search skill, tool, or method…">
+          <kbd>/</kbd>
+        </label>
+        <div class="filter-row" id="category-filters" aria-label="Filter by skill category"></div>
+        <button class="control-button" id="toggle-all" type="button">Expand all</button>
+      </div>
+
+      <div class="guide-layout">
+        <aside class="quick-index" aria-label="Skill quick index">
+          <p class="index-title">Jump to skill</p>
+          <nav id="skill-index"></nav>
+        </aside>
+        <div class="skill-list" id="skill-list" aria-live="polite"></div>
+      </div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <span>NO SIGNAL</span>
+        <h3>Nothing matches that search.</h3>
+        <button class="control-button" id="clear-search" type="button">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>Made for the survivors who read the manual.</p>
+    <p>Project Zomboid · Build 42.20 Stable</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
