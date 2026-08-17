@@ -810,7 +810,7 @@ kbd {
 
 .skill-meta {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   color: #696e64;
   background: rgba(204, 196, 178, 0.28);
   border-bottom: 1px solid var(--line);
@@ -839,7 +839,7 @@ kbd {
 
 .level-table {
   width: 100%;
-  min-width: 820px;
+  min-width: 980px;
   border-collapse: collapse;
   table-layout: fixed;
 }
@@ -895,8 +895,10 @@ kbd {
 .level-table td:nth-child(2) { width: 102px; }
 .level-table th:nth-child(3),
 .level-table td:nth-child(3) { width: 112px; }
+.level-table th:nth-child(4),
+.level-table td:nth-child(4) { width: 27%; }
 .level-table th:nth-child(5),
-.level-table td:nth-child(5) { width: 24%; }
+.level-table td:nth-child(5) { width: 39%; }
 
 .level-check {
   display: flex;
@@ -964,6 +966,14 @@ kbd {
 .book-cell strong.no-book {
   color: #85897f;
   font-weight: 400;
+}
+
+.use-cell strong {
+  display: block;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 .level-caution strong {

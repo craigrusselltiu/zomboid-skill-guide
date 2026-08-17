@@ -47,6 +47,174 @@ const EXACT_ACTIONS = {
   "Tracking": "Read the matching Tracking book, enable Search Mode in rural terrain, inspect every animal track or wildlife clue, and follow the trail to its next clue."
 };
 
+const RECOMMENDED_ITEMS = {
+  "Fitness": ["Exercise menu: Squats; add short, unloaded jogs", "Squats + Sit-ups; jog a cleared block", "Burpees for combined Fitness/Strength work", "Daily Burpees with full recovery days", "Daily Burpees; ordinary running between sessions"],
+  "Strength": ["Exercise menu: Push-ups; a half-full backpack", "Push-ups + useful loaded supply runs", "Burpees or Push-ups; heavy base hauling", "Daily Push-ups with full recovery days", "Daily Push-ups; carry supplies above 50% capacity"],
+  "Running": ["Empty backpack, light clothes, one cleared road", "A longer cleared road loop; water in the car", "Safe interval route with no planned combat", "Normal loot routes after the roads are cleared", "Every safe journey; never run while exhausted"],
+  "Lightfooted": ["One isolated zombie in an open field", "Two zombies beside a long fence or open road", "Quiet approaches to already-scouted buildings", "A long, open perimeter around a small group", "The same safe perimeter; more time, not more risk"],
+  "Nimble": ["Any light weapon; combat-stance walk in a locked room", "Any light weapon; a longer secured hallway", "Your normal melee weapon during small real fights", "A straight aim-walking lane inside your base", "Combat stance during every safe building sweep"],
+  "Sneaking": ["One isolated zombie and an open escape lane", "Two or three unaware zombies in open terrain", "Scouted loot approaches with no blind corners", "Rural fence lines around small groups", "A long safe route beside unaware zombies"],
+  "Axe": ["Hand Axe for low fatigue; Fire Axe if plentiful", "Hand Axe + spare; Fire Axe for tougher pulls", "Fire Axe or crafted Axe; keep a Hand Axe backup", "Two repaired Fire Axes for a planned street clear", "Your most replaceable high-condition Axe"],
+  "Long Blunt": ["Crowbar—the durable, common training choice", "Crowbar or Baseball Bat; bring one spare", "Crowbar, Spiked Baseball Bat, or reinforced bat", "Two Crowbars/Bats for a controlled street clear", "Crowbar or renewable crafted bat as your daily weapon"],
+  "Short Blunt": ["Nightstick, Metal Bar, or Pipe", "Nightstick/Metal Bar plus a belt-slot spare", "Nightstick, reinforced Short Bat, or Metal Bar", "Two high-condition Short Blunt weapons", "Your most renewable Short Blunt weapon"],
+  "Long Blade": ["Machete. Craftable fallback: Scrap Metal Chopper or Simple Shortsword", "Machete or Scrap Metal Chopper; sharpen it between fights", "Machete, Shortsword, or Sword from Blacksmithing", "Crafted Sword/Machete; keep two sharpened weapons ready", "Crafted Sword or Machete. Katana is fast but rare and non-renewable"],
+  "Short Blade": ["Hunting Knife; keep a second knife on your belt", "Two Hunting Knives or crafted Stone Knives", "Hunting Knife or renewable forged knife", "Two sharpened forged/hunting knives", "Your most renewable high-condition Short Blade"],
+  "Spear": ["Several basic Crafted Spears", "Crafted Spears with replaceable stone/metal heads", "A vehicle trunk filled with prepared spears", "High-condition forged-head spears plus spares", "Renewable forged-head spears; carry a full bundle"],
+  "Maintenance": ["Crowbar for many condition checks; Volume I", "Crowbar or durable bat; matching book active", "Durable melee weapon; repair/sharpen valid weapons too", "A full set of repairable everyday weapons", "Your normal melee weapon plus every valid repair action"],
+  "Aiming": ["JS-2000/shotgun + shells; line up multiple targets", "Shotgun until level 5; hit several zombies per shell", "Shotgun for crowds, rifle/pistol for calm single shots", "Accurate rifle or pistol while rested and unpanicked", "Your most accurate firearm with plentiful ammunition"],
+  "Reloading": ["Revolver or tube-fed shotgun + loose rounds", "Several magazines and matching loose ammunition", "Tube-fed shotgun/revolver for repeated individual rounds", "A box of magazines at a safe loading table", "Every magazine and tube-fed gun in your stockpile"],
+  "Carpentry": ["Saw logs and barricade windows to reach 1; then Wood Floors", "Wood Floor: 1 Plank + 1 Nail per tile", "Wood Floors; add useful Crates, Walls, and Collectors", "One large floor, fence, or wall project", "Wood Floors for the cheapest repeatable material cost"],
+  "Cooking": ["Several pots of Soup/Stew using looted perishables", "Bulk Soup, Stew, Roasts, and evolved dishes", "Whole crop/fish harvest split across many containers", "A full kitchen batch with every pot and pan", "Bulk recipes only; never cook one item at a time"],
+  "First Aid": ["Bandages + disinfectant; treat real scratches/lacerations", "Suture Needle, Splint, Tweezers, and clean bandages", "A stocked multiplayer clinic; solo treatment as needed", "Treat every group injury after clearing trips", "All real wounds with Volume V active—never self-harm for XP"],
+  "Electrical": ["Digital Watches, Earbuds, Remotes, Walkie-talkies", "Radios, TVs, Speakers, Lamps, and office devices", "Vehicle loads of electronics plus valid electrical crafts", "Hotels/offices/electronics stores worth of devices", "Every dismantlable electronic you can transport"],
+  "Welding": ["Mask + Propane Torch; metal lockers, sinks, tubs, fencing", "Car wrecks and dense metal fixtures; simple barricades", "Junkyard car wrecks with spare propane tanks", "A planned metal fence/floor/container project", "Cheapest repeatable metal build with Volume V active"],
+  "Blacksmithing": ["Basic forged fittings, nails, and simple tool parts", "Tongs, punches, chisels, and other reusable shop tools", "Knife, axe, spear, and tool heads you will use", "Machete and Shortsword blades in full forge batches", "Sword/Machete blades or the highest repeatable stocked recipe"],
+  "Mechanics": ["Radios, Batteries, Headlights, and Seats", "Tires, Brakes, Mufflers, and Suspension", "Every removable part on several donor cars", "Repairs plus full donor-car strip/install cycles", "A large practice fleet rotated once per in-game day"],
+  "Tailoring": ["Needle + Thread; cotton patches on Long Johns", "Denim patches on Long Johns or Coveralls", "Leather patches on Long Johns/Coveralls", "Add/remove Leather patches across every body slot", "One full-coverage garment and a large Thread/Leather stock"],
+  "Carving": ["Carving Knife + cheap Wooden Handles/utensils", "Wooden Handles and tool components you can consume", "Bone tools plus higher-value wooden components", "A container of identical wood/bone inputs", "Cheapest high-XP carving recipe with renewable wood"],
+  "Knapping": ["Hammerstone + Stone Flakes/basic Stone Knives", "Stone Knife, Axe Head, and Spear Head batches", "Flint blades and tool heads you will consume", "A full foraged stockpile of stone/flint", "Highest-XP repeatable head/blade with available stone"],
+  "Glassmaking": ["Furnace, Crucible, Pipe; cheapest small glassware", "Drinking glasses and simple vessels in full furnace batches", "Jars and vessels needed by other crafts", "Full furnace loads of identical glass items", "Champagne Glass or highest-XP repeatable glass recipe"],
+  "Masonry": ["Break Large Stones and crush Limestone to reach level 1", "Stone Blocks/paths; Stone Wall once available", "Stone Walls and useful workshop foundations", "One large stone/brick wall or floor project", "Cheapest stocked masonry section with Volume V active"],
+  "Pottery": ["Clay Bowls, Mugs, or Plates on a Pottery Wheel", "Small/Large Crucibles and Glass Blowing Pipes", "Jars, Crucibles, molds, and other consumed workshop items", "Full kiln loads of identical items", "Highest-XP repeatable pottery item with available clay"],
+  "Agriculture": ["Several rows of your fastest available seed", "Staggered fast crops beside a water source", "Fast crops plus staple crops; harvest them yourself", "A large staggered field with compost and water ready", "Mature rows held until Volume V is active"],
+  "Animal Care": ["Chickens: feed, water, pet/check, collect every egg", "More chickens plus cows/sheep for milk and wool actions", "A healthy mixed pen with every daily product action", "Several secure pens on one daily care route", "Large healthy herd; personally perform every daily action"],
+  "Butchering": ["Rabbits, birds, or chickens; complete every carcass step", "Several small carcasses processed at one clean station", "Larger animals with hooks, knives, and cold storage ready", "A planned slaughter/hunting day with many carcasses", "Full breakdown of every large carcass with Volume V active"],
+  "Fishing": ["Fishing Rod + Worms at dawn/dusk; check Fishing Nets", "Rod, spare line/hooks, and plentiful live bait", "Best bait and safe water during peak hours", "Two peak-hour sessions per day with several rods", "Large catches only with Volume V active"],
+  "Trapping": ["Stick Traps + Worms for birds, placed far from base", "Several Stick/Box Traps on one dawn check route", "Cage/Box Traps + correct rabbit/squirrel bait", "A large mixed trap line in the correct habitat", "Many high-success traps checked once daily"],
+  "Foraging": ["Search Mode along roads/forest edges; collect every find", "Search Mode in the biome matching the materials you need", "A long forest/field loop with an empty bag", "A broad route combined with trap checks", "Search Mode during every safe outdoor journey"],
+  "Tracking": ["Search Mode around farms/forest edges; inspect every track", "One rural loop with frequent animal signs", "High-wildlife fields and woods; follow complete clue chains", "A broad route combined with Foraging", "Every clue on the route; do not skip small tracks"]
+};
+
+function makeLadder(steps) {
+  return Array.from({ length: 10 }, (_, index) => {
+    const targetLevel = index + 1;
+    return [...steps].reverse().find(step => targetLevel >= step.from);
+  });
+}
+
+const LEVEL_METHODS = {
+  "Maintenance": makeLadder([
+    { from: 1, use: "Damaged Hunting Knives/Machetes + Whetstone; Crowbar for combat", action: "Sharpen every blade that offers a Maintenance XP recipe, then fight with a Crowbar. Each successful hit that does not lower weapon condition can award Maintenance XP; read the matching book first." }
+  ]),
+  "Long Blade": makeLadder([
+    { from: 1, use: "Machete; craftable fallback: Scrap Metal Chopper or Simple Shortsword", action: "Use a Machete for every hit. If none has spawned, raise Welding/Blacksmithing and make a Scrap Metal Chopper or Simple Shortsword. Sharpen between fights; do not waste a rare Katana as the default trainer." },
+    { from: 5, use: "Machete, Scrap Metal Sword, Shortsword, or forged Sword", action: "Use a repairable Machete or forged Sword on small zombie pulls, sharpen it between fights, and keep the matching reduced-rate Long Blade book active." }
+  ]),
+  "Blacksmithing": makeLadder([
+    { from: 1, use: "Smelt metal items; Forge/Extract Iron Blooms", action: "Smelt scrap into Iron Chunks and run the Forge Iron Bloom/Extract Iron loop until Blacksmithing reaches level 2." },
+    { from: 3, use: "Cut Iron Bars; forge Small Knives from quarter-bars", action: "Cut Iron Bars into smaller stock, forge Small Knives, then smelt the products back down so the same iron can be reused." },
+    { from: 5, use: "Hand Scythe Blades; smelt each batch back into stock", action: "Forge Hand Scythe Blades in batches, smelt them back down, and repeat. This is the high-output loop once the recipe is available." },
+    { from: 10, use: "Hand Scythe Blade loop; or Swords/Machetes you actually need", action: "Keep recycling Hand Scythe Blade batches for raw speed, or spend the final stock on renewable Swords and Machetes after reading Volume V." }
+  ]),
+  "Carpentry": makeLadder([
+    { from: 1, use: "Saw Logs; build Log Walls/Gates and barricade windows", action: "Saw every Log into Planks and build level-0 Log structures or window barricades. Furniture dismantling gives no Carpentry XP on default 42.20 settings." },
+    { from: 2, use: "Wood Floor — 1 Plank + 1 Nail", action: "Build Wood Floor tiles repeatedly. Each costs only one Plank and one Nail; dismantle only to recover materials, not for XP." },
+    { from: 3, use: "Wooden Pole — 1 Plank + 1 Nail, about 20 base XP", action: "Build Wooden Poles repeatedly for better XP per Plank/Nail than floors. Keep using floors if the pole recipe is not learned." },
+    { from: 6, use: "Large Table; dismantle only to reclaim materials", action: "Build Large Tables in batches for high Carpentry XP, dismantle them to salvage some materials, then rebuild. The dismantling step itself awards no XP." }
+  ]),
+  "Carving": makeLadder([
+    { from: 1, use: "Saplings or Tree Branches + a sharp knife", action: "Carve Saplings/Tree Branches into Long Sticks, Stakes, or Wooden Spears until Carving reaches level 1." },
+    { from: 2, use: "Tree Branch/Plank → Small Handles → Wooden Spoons", action: "Carve each Branch or Plank into Small Handles, then turn every Handle into a Wooden Spoon until level 2." },
+    { from: 3, use: "Fastest: Small Handle → Wooden Dice; wood-efficient: Spoon → Fork", action: "For best XP per minute, turn Small Handles into Wooden Dice. For best XP per piece of wood, run Small Handle → Wooden Spoon → Wooden Fork instead." }
+  ]),
+  "Cooking": makeLadder([
+    { from: 1, use: "Bacon → Bacon Strips → Bacon Bits; then cook every bit", action: "Cut whole Bacon into Strips, cut the Strips into Bits, and cook every Bit separately. If no bacon is available, cook meat separately, then add it to a Stir-fry/Roast and cook the final dish for a second XP payout." },
+    { from: 8, use: "Bacon Bits loop; add otherwise unusable rotten food to recipes", action: "Keep using the Bacon Bits loop for speed. From Cooking 7 onward, bulk-process rotten ingredients in Soups, Stews, and Stir-fries instead of discarding them." }
+  ]),
+  "Electrical": makeLadder([
+    { from: 1, use: "Digital Watches from zombies; motel Lamps; TVs and Radios", action: "Dismantle every Digital Watch with a Screwdriver, then clear motels of Lamps and buildings of TVs/Radios. Larger appliances give more XP per action, but watches are the easiest renewable supply." },
+    { from: 4, use: "Large appliances, world electronics, and Generator repairs", action: "Dismantle Washing Machines, Ovens, Payphones, and Security Terminals; use Electronics Scrap to repair Generators whenever they need condition." }
+  ]),
+  "Glassmaking": makeLadder([
+    { from: 1, use: "Glass Panes in a full Small Ceramic Crucible batch", action: "Melt a full crucible and make Glass Panes until Glassmaking reaches level 2." },
+    { from: 3, use: "Drinking Glass — requires the Carlow Crystal Guide", action: "Use each full crucible to make four Drinking Glasses and repeat." },
+    { from: 4, use: "Glass Bottle — requires Bottle Making at Home", action: "Blow Glass Bottles in full furnace batches until level 5." },
+    { from: 6, use: "Glass Jar", action: "Make Glass Jars in full crucible batches; keep the jars for food preservation." },
+    { from: 8, use: "Wine Glass or Lantern Glass — Murano Glass Manual", action: "Batch Wine Glasses or Lantern Glass with Volume IV active." },
+    { from: 10, use: "Champagne Glass", action: "Read Volume V and repeat Champagne Glass batches for the final level." }
+  ]),
+  "Knapping": makeLadder([
+    { from: 1, use: "Flint Nodule → Sharp Flint Flakes", action: "Collect 30–40 Flint Nodules, then knap each into Sharp Flint Flakes until level 1." },
+    { from: 2, use: "Sharp Flint Flakes → Stone Blades/Awls", action: "Turn the flakes from level 1 into Stone Blades and Stone Awls until level 2." },
+    { from: 3, use: "Stone Scythes + Tree Branches/Medium Handles", action: "Craft Stone Scythes repeatedly until level 3." },
+    { from: 4, use: "Flint Saws", action: "Craft Flint Saws from the saved flint stock until level 4." },
+    { from: 5, use: "Large Smooth Flat Stones → Large Stone Axe Heads", action: "Knap Large Stone Axe Heads; Large Smooth Flat Stones are easier to sustain than a large flint supply." },
+    { from: 6, use: "Large Smooth Flat Stones → Stone Maul Heads", action: "Knap Stone Maul Heads and Large Stone Axe Heads in batches; continue this large-stone loop through level 10." }
+  ]),
+  "Masonry": makeLadder([
+    { from: 1, use: "Large Stone + Club Hammer/Sledge/Pickaxe", action: "Break Large Stones into Stones and crush Limestone until Masonry reaches level 1." },
+    { from: 2, use: "Stone → Stone Block + Mason's Chisel/Hammer", action: "Turn individual Stones into Stone Blocks for about 20 base XP each." },
+    { from: 3, use: "Stone Wheel or Stone Wall/Doorframe", action: "Craft Stone Wheels when Large Stones are plentiful; otherwise build Stone Walls/Doorframes from the Blocks made at level 1." },
+    { from: 6, use: "Stone/Brick Walls in one large project", action: "Stage Blocks, Cement, and a Trowel, then build one continuous wall or floor project through the remaining levels." }
+  ]),
+  "Mechanics": [
+    { use: "Radio, Battery, Headlights, and Taillights", action: "On several vehicles, uninstall and reinstall the Radio, Battery, Headlights, and Taillights. Each install and uninstall on the same part/car only pays once every 24 in-game hours." },
+    { use: "Tires + all level-0 parts", action: "Use a Jack and Lug Wrench to remove and reinstall all four Tires on several cars, then also cycle each Radio, Battery, and Light." },
+    { use: "Seats + Tires + all level-0 parts", action: "Remove and reinstall every Seat, then every Tire, Light, Radio, and Battery across several cars." },
+    { use: "Brakes, Suspension, Hood, Trunk Lid, and Door Windows", action: "On standard cars, remove and reinstall all Brakes, Suspension, Hood, Trunk Lid, and side Windows. These higher-value parts replace the early light/radio grind." },
+    { use: "Doors + standard-car Engine work; repeat level-3 parts", action: "Remove and reinstall all Doors, then cycle Brakes, Suspension, Hood, Trunk Lid, and Windows. Salvage/repair a standard engine only when you can spare it." },
+    { use: "Muffler, Gas Tank, Front/Rear Windshield; heavy-car Engine work", action: "Remove and reinstall Mufflers, Gas Tanks, and both Windshields across many cars; add engine work on heavy-duty vehicles when available." },
+    { use: "Heavy-duty Brakes/Suspension; sport-car Engine work", action: "Cycle Brakes and Suspension on heavy-duty vehicles and perform eligible Engine work on sport cars, then repeat the level-5 body parts." },
+    { use: "Sport Brakes/Suspension plus every high-value part", action: "Cycle Sport Brakes and Suspension, then work downward through Windshields, Gas Tanks, Mufflers, Doors, Hoods, and Windows on the whole practice fleet." },
+    { use: "Every high-value part on a large mixed-class fleet", action: "Run one complete uninstall/reinstall pass on every eligible part, move to the next vehicle, and return only after the 24-hour XP cooldown." },
+    { use: "Every high-value part + Engine repair/salvage", action: "Read Mechanics V, rotate a large fleet once per day, and include every valid Engine repair or salvage action until level 10." }
+  ],
+  "Pottery": makeLadder([
+    { from: 1, use: "Clay Bowls, Mugs, or Plates on a Pottery Wheel", action: "Sculpt low-cost Bowls, Mugs, or Plates, then fire full kiln loads until level 1." },
+    { from: 2, use: "Small/Large Ceramic Crucibles", action: "Sculpt Ceramic Crucibles repeatedly; they give strong XP and are consumed by Blacksmithing and Glassmaking." },
+    { from: 3, use: "Glass Blowing Pipes", action: "Sculpt Glass Blowing Pipes for about 35 base XP each, fire a full kiln, and repeat." },
+    { from: 6, use: "Glass Blowing Pipes; make Ceramic Jars only when needed", action: "Continue Glass Blowing Pipes for speed. At level 5, add Ceramic Jars when you need preservation storage." },
+    { from: 8, use: "Glass Blowing Pipes or Ceramic Blacksmith Anvil Molds", action: "Keep the Pipe loop for raw speed; make Anvil Molds when feeding a real forge project." }
+  ]),
+  "Tailoring": makeLadder([
+    { from: 1, use: "Rag Briefs or Rag Bandeau using Twine", action: "Craft Rag Briefs/Bandeaus with Twine until level 1. Shortening ordinary clothes gives no Tailoring XP in 42.20." },
+    { from: 2, use: "Beanie/Scarf/Doily with Yarn; fallback: Rag Neck Guards", action: "Knit Beanies, Scarves, or Doilies for about 9 base XP; if Yarn is scarce, mass-craft Rag Neck Guards." },
+    { from: 3, use: "Wool Hats, Legwarmers, or Socks", action: "Knit Wool Hats, Legwarmers, or Socks in batches until level 3." },
+    { from: 4, use: "Open-Face Balaclava or Sweater Vest", action: "Craft Open-Face Balaclavas or Sweater Vests for about 20 base XP each." },
+    { from: 5, use: "Full Balaclava", action: "Craft Full Balaclavas for about 30 base XP each." },
+    { from: 6, use: "Simple Framepack/Tarp Framepack", action: "Craft Simple Framepacks for about 55 base XP each; use patch add/remove loops only when materials run short." },
+    { from: 7, use: "Framepack", action: "Craft Framepacks for about 75 base XP each." },
+    { from: 8, use: "Large Framepack", action: "Craft Large Framepacks for about 90 base XP each; continue this recipe through level 10 while materials last." }
+  ]),
+  "Welding": makeLadder([
+    { from: 1, use: "Car Wrecks + Welding Mask + Propane Torch", action: "Dismantle Car Wrecks until level 2. In default 42.20, ordinary metal-object dismantling does not award Welding XP." },
+    { from: 3, use: "Cut Bar (Small)", action: "Use one torch unit to cut Bars into Small Bars, then reforge/reuse the metal. This is the best early fuel-efficient loop." },
+    { from: 4, use: "Cut Bar loop; Scrap Metal Knife if bars are unavailable", action: "Keep cutting Bars for fuel efficiency; make Scrap Metal Knives only when that is the material chain you have." },
+    { from: 6, use: "Make Metal Sheet → Cut into 4 Small Metal Sheets", action: "Make a Metal Sheet, cut it into four Small Metal Sheets, and repeat. This paired conversion is the level 5–10 power-level loop." }
+  ]),
+  "Agriculture": makeLadder([
+    { from: 1, use: "Radishes — about 30 days, the fastest common crop", action: "Plant spaced Radish rows yourself, keep every tile healthy, harvest each tile yourself, and replant immediately. Only harvesting your own crop awards Agriculture XP." }
+  ]),
+  "Animal Care": makeLadder([
+    { from: 1, use: "The largest Chicken flock you can keep healthy", action: "Once per day per animal, Pet every chicken; directly Feed/Give Water and collect every Egg. More animals create more daily XP actions." },
+    { from: 4, use: "Large Chicken flock + milkable Cows + shearable Sheep", action: "Keep the daily pet/feed/water/egg route, then milk every Cow and shear every Sheep whenever available." }
+  ]),
+  "Butchering": makeLadder([
+    { from: 1, use: "Fish fillets and Rabbits/Birds + Sharp Knife", action: "Slice every Fish Fillet, fully butcher every small carcass, and always collect the Bones—the bone step gives a large XP payout." },
+    { from: 4, use: "Large carcasses on a Butcher Hook", action: "Build a Butcher Hook at Butchering 3/Carpentry 3, then perform every sub-action separately: drain blood, remove head, skin, collect bones, harvest meat, and process the head." }
+  ]),
+  "First Aid": makeLadder([
+    { from: 1, use: "Fast but dangerous: Broken Glass + Tweezers; safe co-op: treat another player", action: "Fastest game grind: step barefoot on Broken Glass, use Tweezers to remove embedded shards, and treat the wounds repeatedly. This can kill the character if mismanaged. Treating another player is safer and awards double XP." }
+  ]),
+  "Fishing": makeLadder([
+    { from: 1, use: "Fishing Rod + live bait on visible ripples at dawn/dusk", action: "Cast a Rod with Worms, Cockroaches, or small bait fish onto water ripples during dawn/dusk, land the fish, rebait, and cast again. Spear fishing is disabled in Build 42; nets add only small passive XP." }
+  ]),
+  "Foraging": makeLadder([
+    { from: 1, use: "Search Mode in a high-density Deep Forest", action: "Walk slowly in Search Mode, then pick up or deliberately discard every revealed item—both actions give the interaction XP. Move to a fresh zone when finds become sparse." }
+  ]),
+  "Tracking": makeLadder([
+    { from: 1, use: "Search Mode set to Tracking in Grassland/Farmland", action: "At Tracking 0, walk close to yellow animal tracks; you usually cannot inspect them yet, but proximity awards the XP needed for level 1." },
+    { from: 2, use: "Yellow Footprints, Droppings, and Broken Sticks", action: "In Search Mode, right-click and inspect every yellow track, dropping, or broken-stick clue, then follow its direction to the next clue." }
+  ]),
+  "Trapping": makeLadder([
+    { from: 1, use: "Stick Traps + Worms for Birds", action: "Place many Stick Traps at least 75 tiles from your active base, bait each with a Worm, leave the area, then return and collect every Bird." },
+    { from: 2, use: "Snare Traps for Rabbits/Squirrels", action: "Add Snare Traps with correct bait to the remote line; continue Stick Traps when Worms are abundant." },
+    { from: 3, use: "Box Traps — requires Carpentry 1", action: "Replace part of the line with Box Traps and use Cabbage/Carrots for Rabbits or Peanuts/Cereal for Squirrels." },
+    { from: 4, use: "Cage Traps + Cabbage/Carrots for Rabbits", action: "Use Cage Traps for larger Rabbit catches, checking the line after the 6 PM–6 AM active window." },
+    { from: 5, use: "Trap Crates/Cage Traps for Rabbits", action: "Run a large remote Rabbit line with Trap Crates or Cage Traps; collect once daily and rebait immediately through level 10." }
+  ])
+};
+
 const categoryMeta = {
   Passive: { color: "#657050", order: 1 },
   Agility: { color: "#647d71", order: 2 },
@@ -584,7 +752,8 @@ function getFilteredSkills() {
   const query = state.query.trim().toLowerCase();
   return skills.filter(skill => {
     const inCategory = state.category === "All" || skill.category === state.category;
-    const searchable = [skill.name, skill.category, skill.description, skill.xpPath, skill.kit, ...skill.loops.flat()].join(" ").toLowerCase();
+    const levelMethods = (LEVEL_METHODS[skill.name] || []).flatMap(method => [method.use, method.action]);
+    const searchable = [skill.name, skill.category, skill.description, skill.xpPath, skill.kit, EXACT_ACTIONS[skill.name], ...RECOMMENDED_ITEMS[skill.name], ...levelMethods].join(" ").toLowerCase();
     return inCategory && (!query || searchable.includes(query));
   });
 }
@@ -611,6 +780,9 @@ function skillCard(skill, forceOpen) {
     const band = Math.floor(index / 2);
     const key = `${id}-${level}`;
     const isDone = state.completed.has(key);
+    const levelMethod = LEVEL_METHODS[skill.name]?.[index];
+    const recommendedItem = levelMethod?.use || RECOMMENDED_ITEMS[skill.name][band];
+    const exactAction = levelMethod?.action || EXACT_ACTIONS[skill.name];
     return `
       <tr class="${isDone ? "done" : ""}" data-progress-row="${key}">
         <td>
@@ -622,12 +794,11 @@ function skillCard(skill, forceOpen) {
         </td>
         <td class="xp-cell"><strong>${formatNumber(xp)} XP</strong><small>${formatNumber(cumulativeAt(level, isPassive))} total</small></td>
         <td class="book-cell">${bookCell(skill, level)}</td>
+        <td class="use-cell"><span class="instruction-label">Use / make</span><strong>${recommendedItem}</strong></td>
         <td class="level-action">
           <span class="instruction-label">Repeat this for XP</span>
-          <p class="exact-action">${EXACT_ACTIONS[skill.name]}</p>
-          <p class="level-focus"><strong>Level ${level} focus:</strong> ${skill.loops[band][0]}. ${skill.loops[band][1]}</p>
+          <p class="exact-action">${exactAction}</p>
         </td>
-        <td class="level-caution"><strong>${STAGE_LABELS[band]}</strong>${level === 10 ? "Capstone: protect the routine; the final bar is the longest." : band === 0 ? "Keep the first setup cheap, safe, and repeatable." : band === 1 ? "Stop at the next book boundary before spending more resources." : band === 2 ? "This is where the XP curve starts demanding real volume." : band === 3 ? "Pre-stage supplies so downtime does not break the session." : "Do not waste final-band actions without the best available boost."}</td>
       </tr>
     `;
   }).join("");
@@ -646,14 +817,15 @@ function skillCard(skill, forceOpen) {
           <div class="meta-item"><span>XP source</span>${skill.xpPath}</div>
           <div class="meta-item"><span>Book track</span>${skill.book === "none" ? "None" : skill.book === "reduced" ? "Reduced · ×1.5 to ×8" : "Full · ×3 to ×16"}</div>
           <div class="meta-item"><span>Curve</span>${skill.pace} · ${formatNumber(total)} XP from 0–10</div>
+          <div class="meta-item"><span>Route</span>${LEVEL_METHODS[skill.name] ? "Level-specific unlock ladder shown below" : "The XP action stays the same; equipment scales up"}</div>
         </div>
         <div class="table-wrap">
           <table class="level-table">
-            <thead><tr><th>Level</th><th>XP needed</th><th>Read first</th><th>Exactly what to repeat</th><th>Before you continue</th></tr></thead>
+            <thead><tr><th>Level</th><th>XP needed</th><th>Read first</th><th>Use or make this</th><th>Exactly what to repeat</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         </div>
-        <div class="table-footnote"><span><strong>Best kit:</strong> ${skill.kit}</span><span>XP values are vanilla targets; sandbox multipliers change real action counts.</span></div>
+        <div class="table-footnote"><span><strong>Best kit:</strong> ${skill.kit}</span><span>If consecutive levels repeat a method, no faster core action unlocks there. XP boosts change the number of repetitions.</span></div>
       </div>
     </details>
   `;
