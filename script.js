@@ -7,6 +7,46 @@ const BOOK_MULTIPLIERS = {
 };
 const STAGE_LABELS = ["Foundation", "Routine", "Efficiency", "Production", "Mastery"];
 
+// These sentences deliberately describe only the action that awards XP. Loadout,
+// safety, and material advice stays secondary so the grind itself is never vague.
+const EXACT_ACTIONS = {
+  "Fitness": "Open the Exercise menu and complete fitness exercises, or jog while you still have endurance. Rest until exercise fatigue clears, then repeat.",
+  "Strength": "Open the Exercise menu and complete strength exercises. You can add XP by hauling above half carry capacity and fighting with melee weapons.",
+  "Running": "Jog or sprint along a cleared road while you have usable endurance. Walk until your endurance recovers, then run the route again.",
+  "Lightfooted": "Crouch and move near zombies that have not detected you. Stay at the edge of their awareness and keep moving to generate XP checks.",
+  "Nimble": "Hold combat stance and walk so your character changes tiles. Standing still in combat stance gives no Nimble XP.",
+  "Sneaking": "Crouch-walk near zombies that have not detected you. Break contact if they spot you, reset, and make another undetected pass.",
+  "Axe": "Equip an Axe-category weapon and hit zombies with it. Lure a small group into open ground, kill them using only the axe, then repeat.",
+  "Long Blunt": "Equip a crowbar, baseball bat, or other Long Blunt weapon. Lure 1–3 zombies into open ground, hit them until dead, and repeat without switching weapon categories.",
+  "Short Blunt": "Equip a baton, pipe, hammer, or other Short Blunt weapon. Hit and kill small groups with that weapon category, then repeat.",
+  "Long Blade": "Read the matching Long Blade book, equip a machete or other Long Blade, and kill zombies with it. Stop when its condition or sharpness becomes poor.",
+  "Short Blade": "Equip a hunting knife or other Short Blade and hit isolated zombies with it. Keep one target in reach at a time and repeat.",
+  "Spear": "Equip a spear and hit zombies with it until the spear is close to breaking. Swap to another spear and continue the same small-group loop.",
+  "Maintenance": "Read the matching Maintenance book, then fight repeatedly with a durable melee weapon. Normal weapon-condition checks during melee use award the XP.",
+  "Aiming": "Read the matching Aiming book, then shoot zombies. At low levels, use a shotgun and line up several zombies so one shell hits multiple targets.",
+  "Reloading": "Read the matching Reloading book, then repeatedly load and unload loose rounds or magazines while standing somewhere safe.",
+  "Carpentry": "Read the matching Carpentry book, then build wooden structures. Cheap wooden floor tiles are the repeatable material-efficient grind after useful barricades and storage are finished.",
+  "Cooking": "Read the matching Cooking book, prepare several valid dishes, and cook them to completion. Split ingredients across multiple pots or pans and repeat.",
+  "First Aid": "Read the matching First Aid book and perform treatment actions on real injuries: disinfect, bandage, stitch, splint, or remove lodged debris.",
+  "Electrical": "Read the matching Electrical book, then dismantle digital watches, radios, televisions, earbuds, remotes, and other electronics with a screwdriver.",
+  "Welding": "Read the matching Welding book, wear a welding mask, and use a propane torch to dismantle metal objects or build metal structures repeatedly.",
+  "Blacksmithing": "Read the matching Blacksmithing book, heat metal at a forge, then repeatedly complete the cheapest available blacksmith recipes for your level.",
+  "Mechanics": "Read the matching Mechanics book, then remove and reinstall eligible parts on practice vehicles. Rotate through many parts and vehicles before repeating them on a later day.",
+  "Tailoring": "Read the matching Tailoring book, rip spare clothes for thread and strips, then repeatedly add and remove patches on a garment with many body slots.",
+  "Carving": "Read the matching Carving book, stand at a work surface, and repeatedly craft the cheapest carving recipe using wood or bone you can replace easily.",
+  "Knapping": "Read the matching Knapping book, collect a large stone or flint stockpile, then repeatedly craft the cheapest available knapped components.",
+  "Glassmaking": "Read the matching Glassmaking book, prepare a full furnace batch, and repeatedly shape molten glass into the lowest-cost valid items for your level.",
+  "Masonry": "Read the matching Masonry book, gather stone, bricks, and mortar, then repeatedly build low-cost masonry surfaces or structures.",
+  "Pottery": "Read the matching Pottery book, shape a full batch of low-cost clay items at a bench or wheel, then fire a full kiln and repeat.",
+  "Agriculture": "Read the matching Agriculture book, plant several fast-growing crop rows yourself, and personally harvest every mature plant. Replant immediately.",
+  "Animal Care": "Read the matching Animal Care book, then personally complete every available care action each day: feed, water, collect eggs, milk, and shear.",
+  "Butchering": "Read the matching Butchering book, hang a carcass, and complete every available processing step: skin, remove parts, and break down the meat.",
+  "Fishing": "Read the matching Fishing book, then fish continuously at dawn or dusk. Take each catch, rebait the line, cast again, and check nearby nets.",
+  "Trapping": "Read the matching Trapping book, bait several traps far from your active base, leave the area, then return on a daily route and collect successful catches.",
+  "Foraging": "Read the matching Foraging book, enable Search Mode, walk slowly through a suitable biome, and pick up every discovered item.",
+  "Tracking": "Read the matching Tracking book, enable Search Mode in rural terrain, inspect every animal track or wildlife clue, and follow the trail to its next clue."
+};
+
 const categoryMeta = {
   Passive: { color: "#657050", order: 1 },
   Agility: { color: "#647d71", order: 2 },
@@ -115,11 +155,11 @@ const skills = [
     xpPath: "Successful hits with long-blunt weapons.",
     kit: "Crowbar or bat, backup, vitamins",
     loops: [
-      ["Learn on a crowbar", "Use its durability to get many safe hits on isolated targets."],
-      ["Rotate bats and bars", "Carry one main weapon and one light exit option; repair spiked bats in batches."],
-      ["Clear in small waves", "Pull a few at a time into an open lane and preserve endurance."],
-      ["Stay two-handed", "Avoid swapping categories mid-run so every clean kill feeds the same skill."],
-      ["Farm volume safely", "High levels are about thousands of controlled hits, not heroic horde stands."]
+      ["Use a crowbar on single zombies", "Lure one zombie into open ground, kill it only with the crowbar, then lure the next one."],
+      ["Kill groups of two or three with Long Blunt only", "Use a crowbar or bat for every hit and stop before muscle strain slows your swings."],
+      ["Clear one street using only Long Blunt weapons", "Bring two crowbars or bats, pull small groups, and swap weapons only when one is nearly broken."],
+      ["Repeat controlled neighborhood clears", "Fight while rested, keep every pull small, and return home when fatigue or muscle strain appears."],
+      ["Keep Long Blunt as your only everyday weapon", "Every successful hit is the grind; repeat safe street clears until the final bar is full."]
     ]
   },
   {
@@ -571,7 +611,6 @@ function skillCard(skill, forceOpen) {
     const band = Math.floor(index / 2);
     const key = `${id}-${level}`;
     const isDone = state.completed.has(key);
-    const cadence = level % 2 === 1 ? "Set the loop" : "Scale the loop";
     return `
       <tr class="${isDone ? "done" : ""}" data-progress-row="${key}">
         <td>
@@ -583,7 +622,11 @@ function skillCard(skill, forceOpen) {
         </td>
         <td class="xp-cell"><strong>${formatNumber(xp)} XP</strong><small>${formatNumber(cumulativeAt(level, isPassive))} total</small></td>
         <td class="book-cell">${bookCell(skill, level)}</td>
-        <td class="level-action"><strong>${cadence}</strong>${skill.loops[band][0]} — ${skill.loops[band][1]}</td>
+        <td class="level-action">
+          <span class="instruction-label">Repeat this for XP</span>
+          <p class="exact-action">${EXACT_ACTIONS[skill.name]}</p>
+          <p class="level-focus"><strong>Level ${level} focus:</strong> ${skill.loops[band][0]}. ${skill.loops[band][1]}</p>
+        </td>
         <td class="level-caution"><strong>${STAGE_LABELS[band]}</strong>${level === 10 ? "Capstone: protect the routine; the final bar is the longest." : band === 0 ? "Keep the first setup cheap, safe, and repeatable." : band === 1 ? "Stop at the next book boundary before spending more resources." : band === 2 ? "This is where the XP curve starts demanding real volume." : band === 3 ? "Pre-stage supplies so downtime does not break the session." : "Do not waste final-band actions without the best available boost."}</td>
       </tr>
     `;
@@ -606,7 +649,7 @@ function skillCard(skill, forceOpen) {
         </div>
         <div class="table-wrap">
           <table class="level-table">
-            <thead><tr><th>Level</th><th>XP needed</th><th>Read first</th><th>Best practical loop</th><th>Field note</th></tr></thead>
+            <thead><tr><th>Level</th><th>XP needed</th><th>Read first</th><th>Exactly what to repeat</th><th>Before you continue</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         </div>
